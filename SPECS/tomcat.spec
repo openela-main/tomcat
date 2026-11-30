@@ -31,7 +31,7 @@
 %global jspspec 2.3
 %global major_version 9
 %global minor_version 0
-%global micro_version 121
+%global micro_version 123
 %global packdname apache-%{name}-%{major_version}.%{minor_version}.%{micro_version}-src
 %global servletspec 4.0
 %global elspec 3.0
@@ -565,6 +565,48 @@ fi
 
 
 %changelog
+* Fri Nov 06 2026 Pietro Meloni <pmeloni@redhat.com> - 1:9.0.123-1
+- Resolves: RHEL-288848
+  tomcat: Information disclosure via incorrect object recycling in HTTP/2 processing (CVE-2026-101356)
+- Resolves: RHEL-288709
+  tomcat: Authentication bypass via non-GSSAPI SASL in JNDI realm (CVE-2026-101296)
+- Resolves: RHEL-273547
+  tomcat: Denial of Service due to lost asynchronous WebSocket write timeouts (CVE-2026-79677)
+- Resolves: RHEL-272903
+  tomcat: HTTP/2 request smuggling due to header mix-up (CVE-2026-86350)
+- Resolves: RHEL-272537
+  tomcat: Authentication Bypass in WebSocket Endpoints (CVE-2026-76183)
+- Resolves: RHEL-272525
+  tomcat: Denial of Service via busy wait during WebSocket close (CVE-2026-77791)
+- Resolves: RHEL-272449
+  tomcat: Denial of Service via AJP request (CVE-2026-78383)
+- Resolves: RHEL-271725
+  tomcat: Denial of Service via HTTP/2 allocation leak (CVE-2026-68763)
+- Resolves:
+  tomcat: Possible TLS 1.3 connection failures (CVE-2026-93446)
+- Resolves:
+  tomcat: HTTP/2 trailer header cross-contamination (CVE-2026-88041)
+- Resolves:
+  tomcat: TOCTOU when setting specific permissions for Unix Domain Sockets - Fix for CVE-2026-65183 did not address APR connector (CVE-2026-80353)
+- Resolves:
+  tomcat: Jasper JSTL <c:redirect> plug-in implementation omits page abort (SKIP_PAGE) (CVE-2026-74049)
+- Resolves:
+  tomcat: OpenSSL-FFM FIPS failure does not prevent start-up (CVE-2026-74048)
+- Resolves:
+  tomcat: WebSocket message smuggling with per-message-deflate (CVE-2026-87022)
+- Resolves:
+  tomcat: Fix for CVE-2026-34500 was incomplete. OCSP checks sometimes soft-fail with FFM even when soft-fail is disabled (CVE-2026-86248)
+- Resolves:
+  tomcat: HTTP/2 DoS via malformed request (CVE-2026-78437)
+- Resolves:
+  tomcat: Stale HPACK emitter injects trailers into recycled pooled Request (CVE-2026-77762)
+- Resolves:
+  tomcat: Transfer-Encoding honored for HTTP/1.0 requests (CVE-2026-77756)
+- Resolves:
+  tomcat: Cross-context authentication mix-up with Jakarta Authentication configured (CVE-2026-75973)
+- Resolves:
+  tomcat: OpenSSL and OpenSSL-FFM TLS implementations ignore CRLs when certificate uses a keystore (CVE-2026-73581)
+
 * Fri Sep 11 2026 Pietro Meloni <pmeloni@redhat.com> - 1:9.0.121-1
 - Resolves: RHEL-255793
   tomcat: Security constraint bypass due to improper access control (CVE-2026-65182)
