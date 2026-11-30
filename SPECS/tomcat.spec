@@ -31,7 +31,7 @@
 %global jspspec 2.3
 %global major_version 9
 %global minor_version 0
-%global micro_version 121
+%global micro_version 123
 %global packdname apache-%{name}-%{major_version}.%{minor_version}.%{micro_version}-src
 %global servletspec 4.0
 %global elspec 3.0
@@ -56,7 +56,7 @@
 Name:          tomcat
 Epoch:         1
 Version:       %{major_version}.%{minor_version}.%{micro_version}
-Release:       3%{?dist}
+Release:       1%{?dist}
 Summary:       Apache Servlet/JSP Engine, RI for Servlet %{servletspec}/JSP %{jspspec} API
 
 License:       ASL 2.0
@@ -565,32 +565,70 @@ fi
 %{appdir}/ROOT
 
 %changelog
-* Wed Nov 4 2026 Pietro Meloni <pmeloni@redhat.com> - 1:9.0.121-2
-- Bump version
+* Fri Nov 13 2026 Pietro Meloni <pmeloni@redhat.com> - - 1:9.0.123-1
+- Resolves: RHEL-273555
+  tomcat: Denial of Service due to lost asynchronous WebSocket write timeouts (CVE-2026-79677)
+- Resolves: RHEL-272911
+  tomcat: HTTP/2 request smuggling due to header mix-up (CVE-2026-86350)
+- Resolves: RHEL-272553
+  tomcat: Authentication Bypass in WebSocket Endpoints (CVE-2026-76183)
+- Resolves: RHEL-272532
+  tomcat: Denial of Service via busy wait during WebSocket close (CVE-2026-77791)
+- Resolves: RHEL-272472
+  tomcat: Denial of Service via AJP request (CVE-2026-78383)
+- Resolves:
+  tomcat: Information disclosure via incorrect object recycling in HTTP/2 processing (CVE-2026-101356)
+- Resolves:
+  tomcat: Authentication bypass via non-GSSAPI SASL in JNDI realm (CVE-2026-101296)
+- Resolves:
+  tomcat: Possible TLS 1.3 connection failures (CVE-2026-93446)
+- Resolves:
+  tomcat: HTTP/2 trailer header cross-contamination (CVE-2026-88041)
+- Resolves:
+  tomcat: TOCTOU when setting specific permissions for Unix Domain Sockets (CVE-2026-80353)
+- Resolves:
+  tomcat: Jasper JSTL <c:redirect> plug-in implementation omits page abort (SKIP_PAGE) (CVE-2026-74049)
+- Resolves:
+  tomcat: OpenSSL-FFM FIPS failure does not prevent start-up (CVE-2026-74048)
+- Resolves:
+  tomcat: WebSocket message smuggling with per-message-deflate (CVE-2026-87022)
+- Resolves:
+  tomcat: Fix for CVE-2026-34500 was incomplete. OCSP checks sometimes soft-fail with FFM even when soft-fail is disabled (CVE-2026-86248)
+- Resolves:
+  tomcat: HTTP/2 DoS via malformed request (CVE-2026-78437)
+- Resolves:
+  tomcat: Stale HPACK emitter injects trailers into recycled pooled Request (CVE-2026-77762)
+- Resolves:
+  tomcat: Transfer-Encoding honored for HTTP/1.0 requests (CVE-2026-77756)
+- Resolves:
+  tomcat: Cross-context authentication mix-up with Jakarta Authentication configured (CVE-2026-75973)
+- Resolves:
+  tomcat: OpenSSL and OpenSSL-FFM TLS implementations ignore CRLs when certificate uses a keystore (CVE-2026-73581)
 
-* Fri Sep 11 2026 Pietro Meloni <pmeloni@redhat.com> - 1:9.0.121-1
-- Resolves: RHEL-255801
+* Fri Sep 11 2026 Pietro Meloni <pmeloni@redhat.com> - 1:9.0.121-2
+- Resolves: RHEL-255799
   tomcat: Security constraint bypass due to improper access control (CVE-2026-65182)
 - Resolves:
   tomcat: Local information disclosure via Unix domain socket TOCTOU race condition (CVE-2026-65183)
-- Resolves: RHEL-271828
+- Resolves: RHEL-271826
   tomcat: Improper Input Validation allows HTTP/2 no-authority bypass of strict SNI validation (CVE-2026-65637)
-- Resolves: RHEL-271905
-  tomcat: Limited replay attack possible with DIGEST authentication (CVE-2026-65905)
-- Resolves: RHEL-271777
+- Resolves: RHEL-271899
+  tomcat: Authentication bypass via limited replay attack in DIGEST authenticator (CVE-2026-65905)
+- Resolves: RHEL-271769
   tomcat: Access control bypass due to off-by-one error in RewriteValve [N] flag processing (CVE-2026-65927)
 - Resolves:
   tomcat: DoS in WebSocket chat example (CVE-2026-66299)
 - Resolves:
   tomcat: Servlet role references can bypass declarative role constraints (CVE-2026-66422)
-- Resolves: RHEL-271801
+- Resolves: RHEL-271794
   tomcat: Unauthorized resource access via FORM authentication bypass(CVE-2026-68525)
-- Resolves: RHEL-271840
-  tomcat: Principal lookup could fail open in some cases (CVE-2026-68569)
-- Resolves: RHEL-271729
+- Resolves: RHEL-271839
+  tomcat: Improper Authentication due to principal lookup failure (CVE-2026-68569)
+- Resolves: RHEL-271728
   tomcat: Denial of Service via HTTP/2 allocation leak (CVE-2026-68763)
 - Resolves:
   tomcat: Default to Moderate (Impact missing upstream) (CVE-2026-73180)
+
 
 * Tue Jun 4 2026 Pietro Meloni <pmeloni@redhat.com> - 1:9.0.120-1
 - Resolves: RHEL-192824 tomcat: HTTP/2 request headers not validated (CVE-2026-41293)
