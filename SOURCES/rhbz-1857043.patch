@@ -1,6 +1,6 @@
 --- build.xml.orig
 +++ build.xml
-@@ -1138,7 +1138,7 @@
+@@ -1147,7 +1147,7 @@
        filesDir="${tomcat.classes}"
        filesId="files.annotations-api"
        manifest="${tomcat.manifests}/annotations-api.jar.manifest"
@@ -9,7 +9,7 @@
 
      <!-- Servlet Implementation JAR File -->
      <jarIt jarfile="${servlet-api.jar}"
-@@ -1147,48 +1147,48 @@
+@@ -1156,152 +1156,154 @@
        manifest="${tomcat.manifests}/servlet-api.jar.manifest"
        notice="${tomcat.manifests}/servlet-api.jar.notice"
        license="${tomcat.manifests}/servlet-api.jar.license"
@@ -65,7 +65,13 @@
 
      <!-- Bootstrap JAR File -->
      <jarIt jarfile="${bootstrap.jar}"
-@@ -1200,44 +1200,44 @@
+       filesDir="${tomcat.classes}"
+       filesId="files.bootstrap"
+-      manifest="${tomcat.manifests}/bootstrap.jar.manifest" />
++      manifest="${tomcat.manifests}/bootstrap.jar.manifest"
++      addOSGi="false"/>
+
+     <!-- Tomcat Util JAR File -->
      <jarIt jarfile="${tomcat-util.jar}"
        filesDir="${tomcat.classes}"
        filesId="files.tomcat-util"
@@ -115,18 +121,28 @@
 -      addOSGi="true" />
 +      addOSGi="false" />
 
-     <!-- Catalina GroupCom/Tribes JAR File - STUB for JWS-3904 -->
-     <jar destfile="${catalina-tribes.jar}">
-@@ -1258,7 +1258,7 @@
+     <!-- Catalina GroupCom/Tribes JAR File -->
+     <jarIt jarfile="${catalina-tribes.jar}"
+       filesDir="${tomcat.classes}"
+       filesId="files.catalina-tribes"
+-      addOSGi="true" />
++      addOSGi="false" />
+
+     <!-- Catalina Main JAR File -->
      <jarIt jarfile="${catalina.jar}"
        filesDir="${tomcat.classes}"
        filesId="files.catalina"
 -      addOSGi="true" />
 +      addOSGi="false" />
 
-     <!-- Catalina Cluster/HA JAR File - STUB for JWS-3904 -->
-     <jar destfile="${catalina-ha.jar}">
-@@ -1279,7 +1279,7 @@
+     <!-- Catalina Cluster/HA JAR File -->
+     <jarIt jarfile="${catalina-ha.jar}"
+       filesDir="${tomcat.classes}"
+       filesId="files.catalina-ha"
+-      addOSGi="true" />
++      addOSGi="false" />
+
+     <!-- Server-Side Includes (SSI) -->
      <jarIt jarfile="${catalina-ssi.jar}"
        filesDir="${tomcat.classes}"
        filesId="files.catalina-ssi"
@@ -135,7 +151,11 @@
 
      <!-- Catalina Ant Tasks JAR File -->
      <jarIt jarfile="${catalina-ant.jar}"
-@@ -1290,27 +1290,27 @@
+       filesDir="${tomcat.classes}"
+       filesId="files.catalina-ant" />
+
++
+     <!-- Catalina Storeconfig JAR File -->
      <jarIt jarfile="${catalina-storeconfig.jar}"
        filesDir="${tomcat.classes}"
        filesId="files.catalina-storeconfig"
@@ -167,7 +187,7 @@
 
      <!-- i18n JARs -->
      <jar jarfile="${tomcat.build}/lib/tomcat-i18n-cs.jar"
-@@ -1774,7 +1774,7 @@
+@@ -1765,7 +1767,7 @@
             filesId="files.tomcat-embed-core"
             notice="${tomcat.manifests}/servlet-api.jar.notice"
             license="${tomcat.manifests}/servlet-api.jar.license"
@@ -176,7 +196,7 @@
             addGraal="true"
             graalPrefix="org.apache.tomcat.embed/tomcat-embed-core"
             graalFiles="res/graal/tomcat-embed-core/native-image"
-@@ -1782,7 +1782,7 @@
+@@ -1773,7 +1775,7 @@
      <jarIt jarfile="${tomcat-embed-el.jar}"
             filesDir="${tomcat.classes}"
             filesId="files.tomcat-embed-el"
@@ -185,7 +205,7 @@
             addGraal="true"
             graalPrefix="org.apache.tomcat.embed/tomcat-embed-el"
             graalFiles="res/graal/tomcat-embed-el/native-image"
-@@ -1791,7 +1791,7 @@
+@@ -1782,7 +1784,7 @@
             filesDir="${tomcat.classes}"
             filesId="files.tomcat-embed-jasper"
             meta-inf="${tomcat.manifests}/jasper.jar"
@@ -194,7 +214,7 @@
             addGraal="true"
             graalPrefix="org.apache.tomcat.embed/tomcat-embed-jasper"
             graalFiles="res/graal/tomcat-embed-jasper/native-image"
-@@ -1800,7 +1800,7 @@
+@@ -1791,7 +1793,7 @@
             filesDir="${tomcat.classes}"
             filesId="files.tomcat-embed-websocket"
             meta-inf="${tomcat.manifests}/tomcat-websocket.jar"

@@ -31,8 +31,8 @@
 %global jspspec 3.1
 %global major_version 10
 %global minor_version 1
-%global micro_version 49
-%global packdname %{name}-%{major_version}.%{minor_version}.%{micro_version}.redhat-00016-src
+%global micro_version 61
+%global packdname apache-%{name}-%{major_version}.%{minor_version}.%{micro_version}-src
 %global servletspec 6.0
 %global elspec 5.0
 %global tcuid 53
@@ -54,12 +54,12 @@
 Name:          tomcat
 Epoch:         1
 Version:       %{major_version}.%{minor_version}.%{micro_version}
-Release:       5%{?dist}
+Release:       1%{?dist}
 Summary:       Apache Servlet/JSP Engine, RI for Servlet %{servletspec}/JSP %{jspspec} API
 
 License:       Apache-2.0
 URL:           http://tomcat.apache.org/
-Source0:       %{packdname}.zip
+Source0:       %{packdname}.tar.gz
 Source1:       %{name}-%{major_version}.%{minor_version}.conf
 Source2:       %{name}-%{major_version}.%{minor_version}.sysconfig
 Source3:       %{name}-%{major_version}.%{minor_version}.wrapper
@@ -81,7 +81,6 @@ Patch5:        %{name}-%{major_version}.%{minor_version}-JDTCompiler.patch
 Patch6:        rhbz-1857043.patch
 # Patch 7 can be dropped when ECJ is updated to a newer version
 Patch7:        build-with-java-25.patch
-Patch8:        rhel-264918.patch
 
 BuildArch:     noarch
 ExclusiveArch:  %{java_arches} noarch
@@ -197,7 +196,7 @@ Conflicts: tomcat9-webapps
 The ROOT web application for Apache Tomcat.
 
 %prep
-%setup -q -n apache-%{packdname}
+%setup -q -n %{packdname}
 # remove pre-built binaries and windows files
 find . -type f \( -name "*.bat" -o -name "*.class" -o -name Thumbs.db -o -name "*.gz" -o \
    -name "*.jar" -o -name "*.war" -o -name "*.zip" \) -delete
@@ -209,7 +208,6 @@ find . -type f \( -name "*.bat" -o -name "*.class" -o -name Thumbs.db -o -name "
 %patch 5 -p0
 %patch 6 -p0
 %patch 7 -p0
-%patch 8 -p1
 
 # Remove webservices naming resources as it's generally unused
 %{__rm} -rf java/org/apache/naming/factory/webservices
@@ -456,7 +454,7 @@ exit 0
 %postun
 %systemd_postun_with_restart %{name}.service
 
-%files 
+%files
 %defattr(0664,root,tomcat,0755)
 %doc {LICENSE,NOTICE,RELEASE*}
 %attr(0755,root,root) %{_bindir}/%{name}-digest
@@ -557,29 +555,77 @@ exit 0
 %{appdir}/ROOT
 
 %changelog
-* Fri Oct 02 2026 Pietro Meloni <pmeloni@redhat.com> - 1:10.1.49-5
-- Resolves: RHEL-264918
+* Fri Nov 13 2026 Pietro Meloni <pmeloni@redhat.com> - 1:10.1.61-1
+* Fri Nov 13 2026 Pietro Meloni <pmeloni@redhat.com> - 1:10.1.61-1
+- Resolves: RHEL-273545
+  tomcat: Denial of Service due to lost asynchronous WebSocket write timeouts (CVE-2026-79677)
+- Resolves: RHEL-272658
+  tomcat: HTTP/2 request smuggling due to header mix-up (CVE-2026-86350)
+- Resolves: RHEL-272542
+  tomcat: Authentication Bypass in WebSocket Endpoints (CVE-2026-76183)
+- Resolves: RHEL-272522
+  tomcat: Denial of Service via busy wait during WebSocket close (CVE-2026-77791)
+- Resolves: RHEL-272451
+  tomcat: Denial of Service via AJP request (CVE-2026-78383)
+- Resolves:
+  tomcat: HTTP/2 request/response mix-up after error during async processing (CVE-2026-101356)
+- Resolves:
+  tomcat: JNDIRealm bind credential validation fails open for non-GSSAPI SASL mechanisms (CVE-2026-101296)
+- Resolves:
+  tomcat: Possible TLS 1.3 connection failures (CVE-2026-93446)
+- Resolves:
+  tomcat: HTTP/2 trailer header cross-contamination (CVE-2026-88041)
+- Resolves:
+  tomcat: Jasper JSTL <c:redirect> plug-in implementation omits page abort (SKIP_PAGE) (CVE-2026-74049)
+- Resolves:
+  tomcat: OpenSSL-FFM FIPS failure does not prevent start-up (CVE-2026-74048)
+- Resolves:
+  tomcat: WebSocket message smuggling with per-message-deflate (CVE-2026-87022)
+- Resolves:
+  tomcat: Fix for CVE-2026-34500 was incomplete. OCSP checks sometimes soft-fail with FFM even when soft-fail is disabled (CVE-2026-86248)
+- Resolves:
+  tomcat: HTTP/2 DoS via malformed request (CVE-2026-78437)
+- Resolves:
+  tomcat: Stale HPACK emitter injects trailers into recycled pooled Request (CVE-2026-77762)
+- Resolves:
+  tomcat: Transfer-Encoding honored for HTTP/1.0 requests (CVE-2026-77756)
+- Resolves:
+  tomcat: Cross-context authentication mix-up with Jakarta Authentication configured (CVE-2026-75973)
+- Resolves:
+  tomcat: OpenSSL and OpenSSL-FFM TLS implementations ignore CRLs when certificate uses a keystore (CVE-2026-73581)
+- Resolves:
+  tomcat: HTTP/2 request headers not validated (CVE-2026-41293)
+- Resolves:
+  tomcat: Improper Input Validation allows HTTP/2 no-authority bypass of strict SNI validation (CVE-2026-65637)
+
+
+* Fri Oct 02 2026 Pietro Meloni <pmeloni@redhat.com> - 1:10.1.49-6
+- Resolves: RHEL-277734
   tomcat: Stalled TLS handshake when the server's first flight is too large
-- Resolves: RHEL-255786
+- Resolves: RHEL-255794
   tomcat: Security constraint bypass due to improper access control (CVE-2026-65182)
-- Resolves: RHEL-271888
+- Resolves: RHEL-271892
   tomcat: Authentication bypass via limited replay attack in DIGEST authenticator (CVE-2026-65905)
-- Resolves: RHEL-271766
+- Resolves: RHEL-271762
   tomcat: Access control bypass due to off-by-one error in RewriteValve [N] flag processing (CVE-2026-65927)
-- Resolves: RHEL-271791
+- Resolves: RHEL-271784
   tomcat: Unauthorized resource access via FORM authentication bypass (CVE-2026-68525)
-- Resolves: RHEL-271741
+- Resolves: RHEL-271744
   tomcat: Improper Authentication due to principal lookup failure (CVE-2026-68569)
-- Resolves: RHEL-271720
+- Resolves: RHEL-271724
   tomcat: Denial of Service via HTTP/2 allocation leak (CVE-2026-68763)
 
-* Mon Jul 6 2026 Pietro Meloni <pmeloni@redhat.com> - 1:10.1.49-4
-- Resolves: RHEL-192817 tomcat: HTTP/2 request headers not validated (CVE-2026-41293)
-- Resolves: RHEL-192648 tomcat: Improper Input Validation vulnerability due to incomplete fix (CVE-2026-32990)
-- Resolves: RHEL-238208 tomcat: Information disclosure due to HTTP Authentication Header exposure during WebSocket authentication (CVE-2026-42498)
-- Resolves: RHEL-238224 tomcat: Improper Handling of Case Sensitivity in LockOutRealm (CVE-2026-43513)
-- Resolves: RHEL-238259 tomcat: Improper Authorization allows security bypass (CVE-2026-43515)
-- Resolves: RHEL-238284 tomcat: Authentication bypass via digest authentication (CVE-2026-43512)
+* Wed Sep 16 2026 Pietro Meloni <pmeloni@redhat.com> - 1:10.1.49-5
+- Resolves: RHEL-261772
+  Remove erroneous CVEs changelog entries
+
+* Mon Aug 3 2026 Pietro Meloni <pmeloni@redhat.com> - 1:10.1.49-4
+- Resolves: RHEL-192808 tomcat: HTTP/2 request headers not validated (CVE-2026-41293)
+- Resolves: RHEL-192650 tomcat: Improper Input Validation vulnerability due to incomplete fix (CVE-2026-32990)
+- Resolves: RHEL-238205 tomcat: Information disclosure due to HTTP Authentication Header exposure during WebSocket authentication (CVE-2026-42498)
+- Resolves: RHEL-238217 tomcat: Improper Handling of Case Sensitivity in LockOutRealm (CVE-2026-43513)
+- Resolves: RHEL-238263 tomcat: Improper Authorization allows security bypass (CVE-2026-43515)
+- Resolves: RHEL-238285 tomcat: Authentication bypass via digest authentication (CVE-2026-43512)
 
 * Mon Jul 6 2026 Pietro Meloni <pmeloni@redhat.com> - 1:10.1.49-3
 - Related: RHEL-168577 Remove unnecessary patch
